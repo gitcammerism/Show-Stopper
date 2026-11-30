@@ -15,5 +15,5 @@
             <AttributeOverrides element-name="ring" tile-type="Water" />
         </ui:Instance>
     </ui:VisualElement>
-    <ui:Label text="Label" name="value-label" style="-unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/Examples%20&amp;%20Extras/Fonts/Roboto-Bold.ttf?fileID=12800000&amp;guid=4beb055f07aaff244873dec698d0363e&amp;type=3#Roboto-Bold&quot;); font-size: 16px; top: -330px; align-self: center; text-overflow: clip; -unity-text-align: middle-center;" />
+    <ui:Label text="Label" name="value-label" style="-unity-font-definition: url(&quot;project://database/Assets/TextMesh%20Pro/Fonts/Circusia.ttf?fileID=12800000&amp;guid=824d91f316cccfc45a40e0d466264bd9&amp;type=3#Circusia&quot;); font-size: 16px; top: -330px; align-self: center; text-overflow: clip; -unity-text-align: middle-center; color: rgb(255, 255, 255); -unity-text-outline-color: rgb(0, 0, 0); -unity-text-outline-width: 0.25px;" />
 </ui:UXML>
