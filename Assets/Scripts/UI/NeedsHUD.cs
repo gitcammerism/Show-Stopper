@@ -23,10 +23,11 @@ public class NeedsHUD : MonoBehaviour
     }
 
     // variables for HUD/UI logic
-    private UIDocument document;
+    [SerializeField] private UIDocument document;
     private Dictionary<TileType, RingData> _rings;
     private Label _valueLabel;
     TileType _selected = TileType.None;
+    private bool _affectionSelected;
 
 
     // on enable, loop through each ring and have them subscribe to click event
@@ -87,14 +88,19 @@ public class NeedsHUD : MonoBehaviour
     {
         var ring = (RadialFillElement)evt.currentTarget;
 
-        // clicking the ring again hides the label
-        if (_selected == ring.TileType && _valueLabel.style.display == DisplayStyle.Flex)
+        // Clicking currently selected ring hides label
+        if (!_affectionSelected &&
+            _selected == ring.TileType &&
+            _valueLabel.style.display == DisplayStyle.Flex)
         {
             _valueLabel.style.display = DisplayStyle.None;
             return;
         }
 
+        // Switch from affection to selected ring
+        _affectionSelected = false;
         _selected = ring.TileType;
+
         RefreshLabel();
         _valueLabel.style.display = DisplayStyle.Flex;
     }
@@ -145,4 +151,23 @@ public class NeedsHUD : MonoBehaviour
         SetValue(TileType.Treat, animalData.treats, 100);
         SetValue(TileType.Water, animalData.water, 100);
     }
+
+    public void ShowAffectionLevel()
+{
+    if (_valueLabel == null) return;
+
+    // Clicking again hides label
+    if (_affectionSelected && _valueLabel.style.display == DisplayStyle.Flex)
+    {
+        _valueLabel.style.display = DisplayStyle.None;
+        _affectionSelected = false;
+        return;
+    }
+
+    _affectionSelected = true;
+    _selected = TileType.None;
+
+    _valueLabel.text = "Affection Level";
+    _valueLabel.style.display = DisplayStyle.Flex;
+}
 }
